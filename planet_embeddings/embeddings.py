@@ -30,8 +30,13 @@ def main():
         "Today is a sunny day"
     ]
     query = 'I am feeling great'
-    closest_sentence = find_closest(query, sentences)
-    print(closest_sentence)
+
+    embeddings = model.encode(sentences)
+    query_embedding = model.encode(query)
+
+    # top_k tells how many similar results to share
+    results = util.semantic_search(query_embedding, embeddings, top_k=2)
+    print(results)
 
 
 if __name__ == '__main__':
